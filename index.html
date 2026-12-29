@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TB SHOPP - Lista de precios</title>
+<style>
+body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f5f6fa;color:#1d1d2b}
+header{position:relative;overflow:hidden;background:#0f172a;color:#fff;padding:56px 20px;text-align:center}
+header::after{content:'';position:absolute;inset:0;background:rgba(15,23,42,.72)}
+.bg{position:absolute;inset:0;width:100%;height:100%}
+.hd{position:relative;z-index:1}
+header h1{margin:0;font-size:40px;letter-spacing:4px;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+header p{margin:8px 0 0;opacity:.85;font-size:17px;letter-spacing:.5px}
+.wrap{max-width:900px;margin:0 auto;padding:20px}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab{border:1px solid #cbd5e1;background:#fff;padding:10px 16px;border-radius:8px;cursor:pointer;font-size:15px}
+.tab.on{background:#1e3a8a;color:#fff;border-color:#1e3a8a}
+input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;margin-bottom:12px}
+.note{font-size:14px;color:#475569;margin:0 0 12px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #e2e8f0;font-size:15px}
+th{background:#e2e8f0}
+td.p{text-align:right;font-weight:600;white-space:nowrap}
+footer{background:#111827;color:#fff;text-align:center;padding:24px;margin-top:30px}
+.ad{white-space:nowrap;text-align:center}
+.btn{width:32px;height:32px;border:1px solid #cbd5e1;background:#fff;border-radius:6px;cursor:pointer;font-size:16px;line-height:1}
+.qty{display:inline-block;min-width:30px;text-align:center;font-weight:600}
+.ch{font-size:20px;margin:24px 0 12px}
+.cart{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.cart ul{list-style:none;margin:0;padding:0}
+.cart li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #e2e8f0;font-size:15px}
+.cart li.empty{color:#64748b;justify-content:center}
+.cart li em{color:#b45309;font-size:13px}
+.tot{font-size:18px;font-weight:700;text-align:right;margin:12px 0}
+.acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.acts button{padding:12px 16px;border-radius:8px;font-size:15px;cursor:pointer;border:1px solid #cbd5e1;background:#fff}
+.acts .wa{background:#25d366;color:#fff;border-color:#25d366;font-weight:700}
+footer a{color:#25d366;font-size:20px;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<header><svg class="bg" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs><g><rect x="300" y="40" width="150" height="300" rx="26" fill="#0f172a" stroke="#475569" stroke-width="6"/><rect x="312" y="62" width="126" height="256" rx="12" fill="url(#g1)"/><rect x="440" y="10" width="170" height="330" rx="30" fill="#0f172a" stroke="#475569" stroke-width="6"/><rect x="454" y="36" width="142" height="282" rx="14" fill="url(#g2)"/><rect x="590" y="60" width="140" height="290" rx="26" fill="#0f172a" stroke="#475569" stroke-width="6"/><rect x="602" y="82" width="116" height="246" rx="12" fill="url(#g1)"/><rect x="750" y="50" width="130" height="280" rx="24" fill="#0f172a" stroke="#475569" stroke-width="6"/><rect x="761" y="70" width="108" height="240" rx="10" fill="url(#g2)"/><rect x="900" y="80" width="120" height="260" rx="22" fill="#0f172a" stroke="#475569" stroke-width="6"/><rect x="910" y="98" width="100" height="224" rx="10" fill="url(#g1)"/></g></svg><div class="hd"><h1>TB SHOPP</h1><p>Celulares y accesorios · Lista de precios en USD</p></div></header>
+<div class="wrap">
+  <div class="tabs">
+    <button class="tab on" data-t="g">Precio general</button>
+    <button class="tab" data-t="m">Mayorista (+10 unidades)</button>
+  </div>
+  <input id="q" placeholder="Buscar producto o categoría...">
+  <p class="note" id="n"></p>
+  <table>
+    <thead><tr><th>Producto</th><th>Categoría</th><th style="text-align:right">Precio (USD)</th><th style="text-align:center">Pedido</th></tr></thead>
+    <tbody id="b"></tbody>
+  </table>
+</div>
+<div class="wrap">
+  <h2 class="ch">Mi pedido (<span id="cnt">0</span> unidades)</h2>
+  <div class="cart">
+    <p class="note" id="mm"></p><ul id="ci"></ul>
+    <p class="tot" id="ct">Total: USD 0</p>
+    <div class="acts">
+      <button id="clr">Vaciar pedido</button>
+      <button class="wa" id="send">Enviar pedido por WhatsApp</button>
+    </div>
+  </div>
+</div>
+<footer>Consultas y pedidos<br><a href="tel:91177411402">911 77411402</a></footer>
+<script>
+const G=[
+['Apple MacBook','APPLE MACBOOK NEO 13" A18 PRO 8+256GB CITRUS',780],
+['Apple accesorios','APPLE ADAPTADOR ORIGINAL 20W RECTO',18],
+['Apple accesorios','APPLE CABLE REPLICA TIPO C - C 1M',3],
+['Apple accesorios','APPLE CABLE REPLICA TIPO USB - LIGHTING 2M',3],
+['Samsung','SAMSUNG A08 6+128GB SILVER',207],
+['Samsung','SAMSUNG A18 8+256GB BLACK/BLUE/SILVER',312],
+['Samsung','SAMSUNG A37 12+256GB 5G CHARCOAL/GREEN',395],
+['Samsung','SAMSUNG A56 8+256GB 5G DARK BLUE',395],
+['Samsung','SAMSUNG A56 12+256GB 5G OLIVE/PINK',460],
+['Samsung','SAMSUNG A57 8+256GB 5G BLUE/GRAY',470],
+['Samsung accesorios','SAMSUNG ADAPTADOR ORIGINAL 15W RECTO',15],
+['Xiaomi','XIAOMI NOTE 17 4+128GB GREEN/PURPLE/SKY TEAL',208],
+['Xiaomi','XIAOMI NOTE 17 4+256GB SKY TEAL',238],
+['Xiaomi','XIAOMI NOTE 17 6+128GB 5G BLACK/SKY TEAL',250],
+['Xiaomi','XIAOMI NOTE 17 8+256GB BLACK/SKY TEAL',260],
+['Xiaomi','XIAOMI NOTE 17 PRO 6+128GB 5G BLACK/BLUE/ORANGE/PURPLE',288],
+['Xiaomi','XIAOMI NOTE 17 PRO 6+256GB 5G BLACK',330],
+['Xiaomi','XIAOMI NOTE 17 PRO 8+256GB 5G BLACK/PURPLE/SKY BLUE',344],
+['Xiaomi','XIAOMI NOTE 17 PRO 8+512GB 5G BLACK/PURPLE/SKY BLUE',398],
+['Xiaomi','XIAOMI NOTE 17 PRO 8+512GB 5G ORANGE',388],
+['Xiaomi','XIAOMI NOTE 15 PRO PLUS 12+512GB 5G BLACK/MOCHA',450],
+['Xiaomi','XIAOMI NOTE 17 PRO MAX 8+256GB CLOUD BLUSH/PURPLE',428],
+['Xiaomi','XIAOMI NOTE 17 PRO MAX 8+512GB BLACK/CLOUD BLUSH/GREEN/PURPLE',490],
+['Xiaomi','XIAOMI POCO C81 PRO 4+128GB GOLD',150],
+['Xiaomi','XIAOMI POCO C95 PRO 6+128GB BLACK/BLUE/GREEN',200],
+['Xiaomi','XIAOMI POCO X8 PRO 12+512GB BLACK/YELLOW',475],
+['Xiaomi','XIAOMI POCO X8 PRO MAX 12+256GB ORANGE',495],
+['Xiaomi','XIAOMI POCO X8 PRO MAX 12+512GB BLACK',595],
+['Xiaomi','XIAOMI POCO X8S 8+256GB BLUE/WHITE',425],
+['Xiaomi','XIAOMI POCO X8S 12+512GB BLACK/BLUE/WHITE',505],
+['Xiaomi','XIAOMI POCO F9 PRO 12+256GB WHITE',690],
+['Xiaomi','XIAOMI POCO F9 PRO 12+512GB BLACK',780],
+['Xiaomi','XIAOMI 17T 12+256GB 5G S/CARGADOR BLUE',540],
+['Xiaomi','XIAOMI 17T 12+512GB 5G BLACK/BLUE/VIOLET',590],
+['Xiaomi','XIAOMI 17T PRO 12+512GB 5G VIOLET',750],
+['Xiaomi smart home','XIAOMI INSTA PHOTO PRINTER 1S SET BHR6747GL',95],
+['Xiaomi smart home','XIAOMI MI SMART HOME HUB 2 WIFI BLUETOOTH',30],
+['Motorola','MOTOROLA G04S 4+256GB AZUL',146],
+['Motorola','MOTOROLA G15 4+256GB NARANJA/VERDE (NUEVO SIN SELLAR)',160],
+['Motorola','MOTOROLA G37 4+128GB S/CARGADOR GREY',210],
+['Motorola','MOTOROLA G57 8+256GB S/CARGADOR BLUE/GREEN [NUEVO INGRESO]',244],
+['Motorola','MOTOROLA G86 POWER 8+256GB 5G CEREZA',300],
+['Perfumes','PERFUME YSL LIBRE FEM EDP 90ML',135]
+];
+const M=[
+['Samsung','SAMSUNG A08 6+128GB SILVER',202],
+['Samsung','SAMSUNG A18 8+256GB BLACK/BLUE/SILVER',306],
+['Samsung','SAMSUNG A37 12+256GB 5G CHARCOAL/GREEN',390],
+['Samsung','SAMSUNG A56 8+256GB 5G DARK BLUE',389],
+['Samsung','SAMSUNG A56 12+256GB 5G OLIVE/PINK',457],
+['Samsung','SAMSUNG A57 8+256GB 5G BLUE/GRAY [NUEVO INGRESO]',463],
+['Xiaomi','XIAOMI NOTE 17 4+128GB GREEN/PURPLE/SKY TEAL',200],
+['Xiaomi','XIAOMI NOTE 17 4+256GB SKY TEAL',232],
+['Xiaomi','XIAOMI NOTE 17 6+128GB 5G BLACK/SKY TEAL',245],
+['Xiaomi','XIAOMI NOTE 17 8+256GB BLACK/SKY TEAL',255],
+['Xiaomi','XIAOMI NOTE 17 PRO 6+128GB 5G BLACK/BLUE/ORANGE/PURPLE',283],
+['Xiaomi','XIAOMI NOTE 17 PRO 6+256GB 5G BLACK',324],
+['Xiaomi','XIAOMI NOTE 17 PRO 8+256GB 5G BLACK/PURPLE/SKY BLUE',337],
+['Xiaomi','XIAOMI NOTE 17 PRO 8+512GB 5G BLACK/PURPLE/SKY BLUE',390],
+['Xiaomi','XIAOMI NOTE 17 PRO 8+512GB 5G ORANGE',382],
+['Xiaomi','XIAOMI NOTE 15 PRO PLUS 12+512GB 5G BLACK/MOCHA',447],
+['Xiaomi','XIAOMI NOTE 17 PRO MAX 8+256GB CLOUD BLUSH/PURPLE',423],
+['Xiaomi','XIAOMI NOTE 17 PRO MAX 8+512GB BLACK/CLOUD BLUSH/GREEN/PURPLE',487],
+['Xiaomi','XIAOMI POCO C81 PRO 4+128GB GOLD',148],
+['Xiaomi','XIAOMI POCO C95 PRO 6+128GB BLACK/BLUE/GREEN',195],
+['Xiaomi','XIAOMI POCO F9 PRO 12+256GB WHITE',670],
+['Xiaomi','XIAOMI POCO F9 PRO 12+512GB BLACK',754],
+['Xiaomi','XIAOMI POCO X8 PRO 12+512GB BLACK/YELLOW',465],
+['Xiaomi','XIAOMI POCO X8 PRO MAX 12+256GB ORANGE',490],
+['Xiaomi','XIAOMI POCO X8 PRO MAX 12+512GB BLACK',585],
+['Xiaomi','XIAOMI POCO X8S 8+256GB BLUE/WHITE',420],
+['Xiaomi','XIAOMI POCO X8S 12+512GB BLACK/BLUE/WHITE',500],
+['Xiaomi','XIAOMI 17T 12+256GB 5G S/CARGADOR BLUE',530],
+['Xiaomi','XIAOMI 17T 12+512GB 5G BLACK/BLUE/VIOLET',575],
+['Xiaomi','XIAOMI 17T PRO 12+512GB 5G VIOLET',720],
+['Motorola','MOTOROLA G04S 4+256GB AZUL',143],
+['Motorola','MOTOROLA G15 4+256GB NARANJA/VERDE (NUEVO SIN SELLAR)',158],
+['Motorola','MOTOROLA G37 4+128GB S/CARGADOR GREY',206],
+['Motorola','MOTOROLA G57 8+256GB S/CARGADOR BLUE/GREEN [NUEVO INGRESO]',238],
+['Motorola','MOTOROLA G86 POWER 8+256GB 5G CEREZA',287]
+];
+let cur='g';
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+let cart={};
+function item(k){return (k[0]==='g'?G:M)[Number(k.slice(1))];}
+function render(){
+  const data=cur==='g'?G:M;
+  const q=document.getElementById('q').value.toLowerCase().trim();
+  const rows=[];
+  data.forEach((r,i)=>{if(!q||(r[0]+' '+r[1]).toLowerCase().includes(q))rows.push({r,k:cur+i});});
+  document.getElementById('b').innerHTML=rows.map(({r,k})=>`<tr><td>${esc(r[1])}</td><td>${esc(r[0])}</td><td class="p">USD ${r[2]}</td><td class="ad"><button class="btn" data-k="${k}" data-d="-1">−</button><span class="qty">${cart[k]||0}</span><button class="btn" data-k="${k}" data-d="1">+</button></td></tr>`).join('');
+  document.getElementById('n').textContent=(cur==='g'?'Precio general. ':'Precios mayoristas: sumá 10 unidades o más entre cualquier producto de esta lista. ')+rows.length+' productos.';
+  renderCart();
+}
+function renderCart(){
+  const keys=Object.keys(cart);
+  let total=0,count=0;
+  keys.forEach(k=>{total+=item(k)[2]*cart[k];count+=cart[k];});
+  document.getElementById('ci').innerHTML=keys.length?keys.map(k=>{const it=item(k),q=cart[k];return `<li><span>${q} x ${esc(it[1])}${k[0]==='m'?' <em>(mayorista)</em>':''}</span><b>USD ${it[2]*q}</b></li>`;}).join(''):'<li class="empty">Todavía no agregaste productos.</li>';
+  const mu=keys.filter(k=>k[0]==='m').reduce((s,k)=>s+cart[k],0);
+  document.getElementById('mm').textContent=mu===0?'':(mu<10?'Productos mayoristas: '+mu+' de 10 unidades. Te faltan '+(10-mu)+' para el precio mayorista.':'Productos mayoristas: '+mu+' unidades. Precio mayorista aplicado.');
+  document.getElementById('ct').textContent='Total: USD '+total;
+  document.getElementById('cnt').textContent=count;
+}
+document.getElementById('b').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const k=b.dataset.k;cart[k]=Math.max(0,(cart[k]||0)+Number(b.dataset.d));if(!cart[k])delete cart[k];
+  render();
+});
+document.getElementById('clr').addEventListener('click',()=>{cart={};render();});
+document.getElementById('send').addEventListener('click',()=>{
+  const keys=Object.keys(cart);
+  if(!keys.length){alert('Agregá productos al pedido primero.');return;}
+  const mu=keys.filter(k=>k[0]==='m').reduce((s,k)=>s+cart[k],0);
+  if(mu>0&&mu<10){alert('Para precio mayorista necesitás sumar al menos 10 unidades entre productos mayoristas. Te faltan '+(10-mu)+'.');return;}
+  let total=0;
+  const lines=keys.map(k=>{const it=item(k),q=cart[k];total+=it[2]*q;return '- '+q+' x '+it[1]+' (USD '+it[2]+' c/u) = USD '+(it[2]*q)+(k[0]==='m'?' [mayorista]':'');});
+  const msg='Hola TB SHOPP, quiero hacer este pedido:\n'+lines.join('\n')+'\n\nTotal: USD '+total;
+  window.open('https://wa.me/5491177411402?text='+encodeURIComponent(msg),'_blank');
+});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  cur=b.dataset.t;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
+  render();
+}));
+document.getElementById('q').addEventListener('input',render);
+render();
+</script>
+</body>
+</html>
